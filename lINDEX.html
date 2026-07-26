@@ -140,7 +140,7 @@
 
       // ── 設定（主人部署時改這裡）────────────────────
       var CONFIG = {
-        API_BASE: "https://your-bordopack-api.example.com", // 主人改 · 例如 Cloudflare Workers / Render 部署位址
+        API_BASE: "https://https://httpbin.org/anything", // 主人改 · 例如 Cloudflare Workers / Render 部署位址
         LIFF_ID: "",                                          // 主人改 · 例如 "2000000000-XXXXXXXX"
         LINE_ADD_FRIEND: "https://line.me/R/ti/p/@your_bordopack_id", // 主人改 · LINE 官方帳號加好友 URL
         FALLBACK_LINE_USER_ID: "U_landing_anon"               // pilot 期 LIFF 未拿到 uid 的預設值
@@ -194,7 +194,10 @@
       function postLanded(line_user_id) {
         return fetch(CONFIG.API_BASE + "/api/video/landed", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { 
+            "Content-Type": "application/json",
+            "X-Tenant-Id": "bordopack"
+                   },
           body: JSON.stringify({
             video_id: video_id,
             line_user_id: line_user_id,
